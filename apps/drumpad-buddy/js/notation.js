@@ -42,8 +42,8 @@ export function renderSheetMusic(container, ex) {
   const notesPerMeasure = beatsPerMeasure * notesPerBeat;
   const totalNotes = ex.pattern.length;
 
-  // Vertical engraving metrics (compact single row, 84px high)
-  const svgHeight = 84;
+  // Vertical engraving metrics (compact single row, 92px high)
+  const svgHeight = 92;
   const staffTop = 28;
   const lineGap = 6.5;
   const staffBottom = staffTop + lineGap * 4; // 54
@@ -298,7 +298,7 @@ export function renderSheetMusic(container, ex) {
       x: cx - 10,
       y: 12,
       width: 20,
-      height: 67,
+      height: 78,
       rx: '4'
     }));
 
@@ -326,7 +326,7 @@ export function renderSheetMusic(container, ex) {
 
     // Textbook '>' accent mark on notehead side (below bottom staff line)
     if (note.accent) {
-      const ay = staffBottom + 8.5;
+      const ay = staffBottom + 7.5;
       noteGroup.appendChild(svgEl('path', {
         class: 'sheet-accent-mark',
         d: `M ${cx - 4.2},${ay - 2.3} L ${cx + 4.2},${ay} L ${cx - 4.2},${ay + 2.3}`,
@@ -338,6 +338,20 @@ export function renderSheetMusic(container, ex) {
       }));
     }
 
+    // Textbook sticking notation ('R' / 'L') directly below notehead/accent
+    const handText = svgEl('text', {
+      class: 'sheet-hand-label',
+      x: cx,
+      y: 74.5,
+      'text-anchor': 'middle',
+      'font-family': "system-ui, -apple-system, sans-serif",
+      'font-size': '10.5',
+      'font-weight': '800',
+      fill: '#0f172a'
+    });
+    handText.textContent = note.hand;
+    noteGroup.appendChild(handText);
+
     // Subtle subdivision count underneath to bridge beats and notation
     const countLabel = note.beat || note.sub || '';
     if (countLabel) {
@@ -345,11 +359,11 @@ export function renderSheetMusic(container, ex) {
       const countText = svgEl('text', {
         class: `sheet-count-label ${isDownbeat ? 'is-beat' : ''}`,
         x: cx,
-        y: 77,
+        y: 86.5,
         'text-anchor': 'middle',
-        'font-size': isDownbeat ? '9.5' : '8.5',
+        'font-size': isDownbeat ? '9' : '8',
         'font-weight': isDownbeat ? '800' : '600',
-        fill: isDownbeat ? '#0f172a' : '#64748b'
+        fill: isDownbeat ? '#334155' : '#64748b'
       });
       countText.textContent = countLabel;
       noteGroup.appendChild(countText);

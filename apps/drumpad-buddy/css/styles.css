@@ -505,11 +505,13 @@ body {
   stroke-width: 1.9;
 }
 
+.sheet-note.note-hand-r.is-active .sheet-hand-label,
 .sheet-note.note-hand-r.is-active .sheet-count-label {
   fill: #0284c7;
   font-weight: 900;
 }
 
+.sheet-note.note-hand-l.is-active .sheet-hand-label,
 .sheet-note.note-hand-l.is-active .sheet-count-label {
   fill: #ea580c;
   font-weight: 900;
