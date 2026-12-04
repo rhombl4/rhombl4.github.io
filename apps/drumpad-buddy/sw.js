@@ -1,12 +1,13 @@
-const CACHE_NAME = 'drumpad-v18';
+const CACHE_NAME = 'drumpad-v19';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
   'css/styles.css',
-  'css/styles.css?v=16',
+  'css/styles.css?v=17',
   'js/app.js',
   'js/audio.js',
   'js/exercises.js',
+  'js/notation.js',
   'js/timer.js',
   'manifest.json',
   'icons/icon-192.png',

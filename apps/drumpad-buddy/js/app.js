@@ -1,6 +1,7 @@
 import { EXERCISES, COMBO_PRESETS } from './exercises.js';
 import { AudioEngine } from './audio.js';
 import { PracticeTimer } from './timer.js';
+import { renderSheetMusic } from './notation.js';
 
 class DrumPadApp {
   constructor() {
@@ -46,6 +47,7 @@ class DrumPadApp {
       // Stage / Pattern
       stageCard: document.getElementById('stageCard'),
       patternContainer: document.getElementById('patternContainer'),
+      sheetMusicScroll: document.getElementById('sheetMusicScroll'),
       nextBeatPreview: document.getElementById('nextBeatPreview'),
       nextPreviewName: document.getElementById('nextPreviewName'),
       nextPreviewCards: document.getElementById('nextPreviewCards'),
@@ -275,6 +277,9 @@ class DrumPadApp {
 
     this.dom.patternContainer.appendChild(measureRow);
 
+    // Render single-row textbook sheet music notation
+    renderSheetMusic(this.dom.sheetMusicScroll, ex);
+
     // Initial resting preview of the upcoming first beat section
     this.updateNextBeatPreview(-1);
   }
@@ -337,6 +342,23 @@ class DrumPadApp {
     });
   }
 
+  /**
+   * Keep an active note horizontally visible inside a scrollable strip without stealing page scroll
+   */
+  scrollChildHorizontally(container, child) {
+    if (!container || !child) return;
+    if (container.scrollWidth <= container.clientWidth) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const childRect = child.getBoundingClientRect();
+
+    if (childRect.right > containerRect.right - 16) {
+      container.scrollLeft += (childRect.right - containerRect.right + 36);
+    } else if (childRect.left < containerRect.left + 16) {
+      container.scrollLeft -= (containerRect.left - childRect.left + 36);
+    }
+  }
+
   highlightNote(noteIndex, isBeatOne) {
     // Un-highlight previous active note
     const prevActive = this.dom.patternContainer.querySelector('.note-card.is-active');
@@ -348,18 +370,19 @@ class DrumPadApp {
     const currentCard = document.getElementById(`note-${noteIndex}`);
     if (currentCard) {
       currentCard.classList.add('is-active');
+      this.scrollChildHorizontally(this.dom.patternContainer, currentCard);
+    }
 
-      // Auto-scroll patternContainer horizontally ONLY if it overflows horizontally
-      // CRUCIAL FIX: Never use window scrollIntoView which steals mobile viewport scroll!
-      if (this.dom.patternContainer.scrollWidth > this.dom.patternContainer.clientWidth) {
-        const containerRect = this.dom.patternContainer.getBoundingClientRect();
-        const cardRect = currentCard.getBoundingClientRect();
-
-        if (cardRect.right > containerRect.right - 16) {
-          this.dom.patternContainer.scrollLeft += (cardRect.right - containerRect.right + 36);
-        } else if (cardRect.left < containerRect.left + 16) {
-          this.dom.patternContainer.scrollLeft -= (containerRect.left - cardRect.left + 36);
-        }
+    // Sync active highlight on textbook sheet music row
+    if (this.dom.sheetMusicScroll) {
+      const prevSheetNote = this.dom.sheetMusicScroll.querySelector('.sheet-note.is-active');
+      if (prevSheetNote) {
+        prevSheetNote.classList.remove('is-active');
+      }
+      const currentSheetNote = document.getElementById(`sheet-note-${noteIndex}`);
+      if (currentSheetNote) {
+        currentSheetNote.classList.add('is-active');
+        this.scrollChildHorizontally(this.dom.sheetMusicScroll, currentSheetNote);
       }
     }
 
@@ -516,6 +539,10 @@ class DrumPadApp {
       // Clear visual active highlight
       const activeCard = this.dom.patternContainer.querySelector('.note-card.is-active');
       if (activeCard) activeCard.classList.remove('is-active');
+      if (this.dom.sheetMusicScroll) {
+        const activeSheetNote = this.dom.sheetMusicScroll.querySelector('.sheet-note.is-active');
+        if (activeSheetNote) activeSheetNote.classList.remove('is-active');
+      }
       this.dom.pulseDot.className = 'pulse-dot';
 
       // Reset preview to initial Beat 1
