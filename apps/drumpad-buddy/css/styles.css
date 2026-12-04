@@ -570,25 +570,12 @@ body {
   padding: 0.4rem;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.15s ease;
-}
-
-.beat-group.is-current-beat {
-  border-color: rgba(56, 189, 248, 0.45);
-  background: rgba(56, 189, 248, 0.06);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
-}
-
-.beat-group.is-next-beat {
-  border-color: rgba(251, 191, 36, 0.45);
-  background: rgba(251, 191, 36, 0.06);
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.12);
 }
 
 .beat-group-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 0.1rem 0.2rem 0.25rem 0.2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   user-select: none;
@@ -600,38 +587,6 @@ body {
   color: var(--text-subtle);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-}
-
-.beat-group.is-current-beat .beat-group-title {
-  color: #38bdf8;
-}
-
-.beat-group.is-next-beat .beat-group-title {
-  color: var(--accent-gold);
-}
-
-.beat-status-badge {
-  font-size: 0.6rem;
-  font-weight: 900;
-  padding: 0.1rem 0.35rem;
-  border-radius: var(--radius-full);
-  line-height: 1;
-  display: none;
-  letter-spacing: 0.04em;
-}
-
-.beat-status-badge.current {
-  display: inline-block;
-  background: rgba(56, 189, 248, 0.2);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.5);
-}
-
-.beat-status-badge.upcoming {
-  display: inline-block;
-  background: rgba(251, 191, 36, 0.2);
-  color: var(--accent-gold);
-  border: 1px solid rgba(251, 191, 36, 0.5);
 }
 
 .beat-group-notes {
@@ -705,14 +660,6 @@ body {
 .note-card.has-accent .note-accent-badge {
   color: var(--accent-gold);
   text-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
-}
-
-/* Next Note Anticipatory Highlight */
-.note-card.is-next {
-  border-color: rgba(251, 191, 36, 0.65);
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
-  transform: translateY(-3px);
-  z-index: 5;
 }
 
 /* Active Highlight Animation */

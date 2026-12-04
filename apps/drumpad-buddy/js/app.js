@@ -248,7 +248,6 @@ class DrumPadApp {
 
         groupHeader.innerHTML = `
           <span class="beat-group-title">${labelText}</span>
-          <span class="beat-status-badge" id="beat-badge-${beatIndex}"></span>
         `;
         currentBeatGroup.appendChild(groupHeader);
 
@@ -318,7 +317,6 @@ class DrumPadApp {
       this.dom.nextPreviewName.textContent = nextTitle;
     }
     this.renderNextPreviewCards(nextNotes);
-    this.updateBeatGroupStates(currentBeatIndex, nextBeatIndex, isLooping);
   }
 
   renderNextPreviewCards(notes) {
@@ -339,49 +337,11 @@ class DrumPadApp {
     });
   }
 
-  updateBeatGroupStates(currentBeatIndex, nextBeatIndex, isLooping) {
-    if (!this.audio.currentPattern) return;
-    const totalBeats = Math.ceil(this.audio.currentPattern.length / this.audio.notesPerBeat);
-    for (let i = 0; i < totalBeats; i++) {
-      const group = document.getElementById(`beat-group-${i}`);
-      const badge = document.getElementById(`beat-badge-${i}`);
-      if (!group) continue;
-
-      if (currentBeatIndex >= 0 && i === currentBeatIndex) {
-        group.classList.add('is-current-beat');
-        group.classList.remove('is-next-beat');
-        if (badge) {
-          badge.textContent = 'PLAY';
-          badge.className = 'beat-status-badge current';
-        }
-      } else if (i === nextBeatIndex) {
-        group.classList.remove('is-current-beat');
-        group.classList.add('is-next-beat');
-        if (badge) {
-          badge.textContent = currentBeatIndex < 0 ? 'START ▶' : (isLooping ? '↻ NEXT' : 'NEXT');
-          badge.className = 'beat-status-badge upcoming';
-        }
-      } else {
-        group.classList.remove('is-current-beat', 'is-next-beat');
-        if (badge) {
-          badge.textContent = '';
-          badge.className = 'beat-status-badge';
-        }
-      }
-    }
-  }
-
   highlightNote(noteIndex, isBeatOne) {
     // Un-highlight previous active note
     const prevActive = this.dom.patternContainer.querySelector('.note-card.is-active');
     if (prevActive) {
       prevActive.classList.remove('is-active');
-    }
-
-    // Un-highlight previous anticipatory next note
-    const prevNext = this.dom.patternContainer.querySelector('.note-card.is-next');
-    if (prevNext) {
-      prevNext.classList.remove('is-next');
     }
 
     // Highlight current note
@@ -401,14 +361,6 @@ class DrumPadApp {
           this.dom.patternContainer.scrollLeft -= (containerRect.left - cardRect.left + 36);
         }
       }
-    }
-
-    // Anticipatory highlight on the immediate next note
-    const totalNotes = this.audio.currentPattern.length;
-    const nextNoteIndex = (noteIndex + 1) % totalNotes;
-    const nextCard = document.getElementById(`note-${nextNoteIndex}`);
-    if (nextCard && nextCard !== currentCard) {
-      nextCard.classList.add('is-next');
     }
 
     // Update upcoming beat section preview
@@ -561,11 +513,9 @@ class DrumPadApp {
         this.dom.stageTimerBadge.classList.remove('is-running');
       }
       if (this.dom.timerStartBtn) this.dom.timerStartBtn.classList.remove('active');
-      // Clear visual active and next note highlight
+      // Clear visual active highlight
       const activeCard = this.dom.patternContainer.querySelector('.note-card.is-active');
       if (activeCard) activeCard.classList.remove('is-active');
-      const nextCard = this.dom.patternContainer.querySelector('.note-card.is-next');
-      if (nextCard) nextCard.classList.remove('is-next');
       this.dom.pulseDot.className = 'pulse-dot';
 
       // Reset preview to initial Beat 1
